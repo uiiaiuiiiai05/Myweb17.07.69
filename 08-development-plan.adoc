@@ -1,0 +1,25 @@
+= Development Plan
+
+== Timeline
+
+[cols="1,2,1", options="header"]
+|===
+| Phase | งาน | ระยะเวลา
+| 1 | ออกแบบ UI/UX (Wireframe) | 1 วัน
+| 2 | สร้าง HTML Structure | 1 วัน
+| 3 | ตกแต่ง CSS (Responsive) | 2 วัน
+| 4 | พัฒนาฟีเจอร์ CRUD | 2 วัน
+| 5 | พัฒนา Flashcard System | 2 วัน
+| 6 | เพิ่ม Search & Filter | 1 วัน
+| 7 | Import/Export CSV | 1 วัน
+| 8 | Testing & Bug Fix | 1 วัน
+| *รวม* | | *11 วัน*
+|===
+
+== Milestones
+
+* [x] Milestone 1: ออกแบบ UI/UX เสร็จ
+* [ ] Milestone 2: HTML/CSS เสร็จ
+* [ ] Milestone 3: ฟีเจอร์ CRUD เสร็จ
+* [ ] Milestone 4: Flashcard System เสร็จ
+* [ ] Milestone 5: Testing เสร็จ พร้อมใช้งาน

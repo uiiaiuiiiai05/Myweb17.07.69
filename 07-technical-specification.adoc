@@ -1,0 +1,85 @@
+= Technical Specification
+
+== Technology Stack
+
+[cols="1,2,3", options="header"]
+|===
+| Layer | Technology | รายละเอียด
+| Structure | HTML5 | ใช้ Semantic HTML5 สำหรับโครงสร้างหน้าเว็บ เช่น `<header>`, `<main>`, `<section>`, `<nav>`, `<footer>`
+| Styling | CSS3 | ใช้ CSS Variables, Flexbox, Grid Layout, Animations, Responsive Design
+| Logic | Vanilla JavaScript (ES6+) | ใช้ JavaScript ล้วนไม่พึ่งพา Framework, ใช้ Module Pattern, Arrow Functions, Template Literals
+| Storage | LocalStorage API | เก็บข้อมูลใน Browser แบบ Key-Value, รองรับ JSON data
+| Font | Google Fonts | ฟอนต์ Sarabun (ภาษาไทย) และ Inter (ภาษาอังกฤษ)
+| Version Control | Git (optional) | จัดการเวอร์ชันโค้ด
+|===
+
+== รายละเอียดเทคโนโลยี
+
+=== HTML5
+
+* ใช้ `<!DOCTYPE html>` สำหรับ HTML5 Standard
+* ใช้ `<meta charset="UTF-8">` สำหรับรองรับภาษาไทย
+* ใช้ `<meta name="viewport">` สำหรับ Responsive Design
+* ใช้ Semantic Elements: `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`
+* ใช้ Form Elements: `<input>`, `<select>`, `<button>`, `<form>`
+* ใช้ Data Attributes: `data-page` สำหรับจัดการหน้า
+
+=== CSS3
+
+* *CSS Variables:* กำหนดสีและค่าที่ใช้บ่อยใน `:root`
+* *Flexbox:* ใช้สำหรับจัดวาง Layout แนวนอน/แนวตั้ง
+* *CSS Grid:* ใช้สำหรับจัดวาง Grid Layout ในบางส่วน
+* *Transitions:* ใช้สำหรับ Animation เมื่อมีการ interact
+* *Gradients:* ใช้ Linear Gradient สำหรับปุ่มและ Header
+* *Box Shadow:* ใช้สำหรับสร้างเงาและมิติ
+* *Border Radius:* ใช้สำหรับมุมมน
+* *Media Queries:* ใช้สำหรับ Responsive Design บน Mobile
+
+=== Vanilla JavaScript (ES6+)
+
+* *Module Pattern:* ใช้ IIFE (Immediately Invoked Function Expression) สำหรับแยก module
+* *Arrow Functions:* ใช้สำหรับ function ที่สั้นและกระชับ
+* *Template Literals:* ใช้สำหรับสร้าง HTML String
+* *Destructuring:* ใช้สำหรับจัดการ Object และ Array
+* *Spread Operator:* ใช้สำหรับคัดลอกข้อมูล
+* *Async/Await:* ใช้สำหรับจัดการ Asynchronous Operation (ถ้ามี)
+* *Event Delegation:* ใช้สำหรับจัดการ Event บน Element ที่สร้างขึ้นใหม่
+
+=== LocalStorage API
+
+* *setItem(key, value):* บันทึกข้อมูล
+* *getItem(key):* ดึงข้อมูล
+* *removeItem(key):* ลบข้อมูล
+* *JSON.stringify():* แปลง Object เป็น String
+* *JSON.parse():* แปลง String เป็น Object
+* *ข้อจำกัด:* รองรับข้อมูลสูงสุด 5MB ต่อ Domain
+
+== JavaScript Modules
+
+[source]
+----
+js/
+├── app.js          - Main application entry point, จัดการ Navigation และ Event Listeners
+├── storage.js      - LocalStorage management, CRUD operations, Import/Export
+├── word.js         - Word CRUD operations, UI rendering, Search & Filter
+└── flashcard.js    - Flashcard logic, Random selection, Progress tracking
+----
+
+== CSS Structure
+
+[source]
+----
+css/
+└── style.css       - Main styles
+    ├── CSS Variables (สี, ฟอนต์, spacing)
+    ├── Reset & Base Styles
+    ├── Header & Navigation
+    ├── Main Content & Pages
+    ├── Statistics Container
+    ├── Word List & Items
+    ├── Flashcard Styles
+    ├── Import/Export Styles
+    ├── Modal Styles
+    ├── Footer
+    └── Responsive Design (Mobile First)
+----

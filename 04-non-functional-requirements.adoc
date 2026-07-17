@@ -1,0 +1,21 @@
+= Non-Functional Requirements
+
+== Performance
+
+* หน้าเว็บโหลดภายใน 3 วินาที
+* การสุ่ม Flashcard ทำงานได้ทันที
+
+== Storage
+
+* ข้อมูลทั้งหมดเก็บใน LocalStorage ของ Browser
+* รองรับข้อมูลได้มากถึง 5MB (ข้อจำกัดของ LocalStorage)
+
+== Usability
+
+* รองรับ Desktop และ Mobile (Responsive Design)
+* รองรับ Browser: Chrome, Firefox, Safari, Edge
+* Interface ภาษาไทย
+
+== Compatibility
+
+* ใช้ได้กับ Browser สมัยใหม่ (Chrome 90+, Firefox 88+, Safari 14+, Edge 90+)

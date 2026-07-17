@@ -1,0 +1,29 @@
+= Software Document Specification
+:toc: left
+:toclevels: 3
+:sectnums:
+:icons: font
+:allow-uri-read:
+
+== ค่อยๆ จำ (Slowly Memorize)
+
+include::01-introduction.adoc[]
+
+include::02-system-overview.adoc[]
+
+include::03-functional-requirements.adoc[]
+
+include::04-non-functional-requirements.adoc[]
+
+include::05-ui-ux-design.adoc[]
+
+include::06-database-design.adoc[]
+
+include::07-technical-specification.adoc[]
+
+include::08-development-plan.adoc[]
+
+---
+
+_เอกสารนี้จัดทำเมื่อ: กรกฎาคม 2569_
+_เวอร์ชัน: 1.0_

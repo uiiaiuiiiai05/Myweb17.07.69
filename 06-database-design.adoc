@@ -1,0 +1,143 @@
+= Database Design (LocalStorage)
+
+== Data Structure
+
+[source,javascript]
+----
+// localStorage key: 'slowlyMemorize'
+
+const appData = {
+  words: [
+    {
+      id: 1,
+      word: "apple",
+      meaning: "ผลไม้แอปเปิ้ล",
+      example: "I eat an apple every day.",
+      category: "Noun",
+      known: true,
+      createdAt: "2024-01-15T10:30:00Z"
+    },
+    {
+      id: 2,
+      word: "run",
+      meaning: "วิ่ง",
+      example: "She runs every morning.",
+      category: "Verb",
+      known: false,
+      createdAt: "2024-01-15T11:00:00Z"
+    }
+  ],
+  categories: ["Noun", "Verb", "Adjective", "Adverb", "Other"],
+  statistics: {
+    totalWords: 125,
+    knownWords: 80,
+    unknownWords: 45
+  }
+};
+
+----
+
+== ER Diagram (Entity Relationship Diagram)
+
+ER Diagram แสดงความสัมพันธ์ระหว่าง Entity ต่างๆ ในระบบ
+
+[source]
+----
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                              ER Diagram: ค่อยๆ จำ                          │
+│                                                                             │
+│   ┌─────────────────────────────────────────────────────────────────────┐   │
+│   │                                                                     │   │
+│   │    ┌──────────────────┐          ┌──────────────────┐              │   │
+│   │    │                  │          │                  │              │   │
+│   │    │   words          │          │   categories     │              │   │
+│   │    │   (คำศัพท์)       │          │   (หมวดหมู่)      │              │   │
+│   │    │                  │          │                  │              │   │
+│   │    │  ┌────────────┐  │          │  ┌────────────┐  │              │   │
+│   │    │  │ PK id      │  │          │  │ PK name    │  │              │   │
+│   │    │  ├────────────┤  │          │  ├────────────┤  │              │   │
+│   │    │  │ word       │  │          │  │ description│  │              │   │
+│   │    │  │ meaning    │  │    N:1   │  └────────────┘  │              │   │
+│   │    │  │ example    │  │◄────────│                  │              │   │
+│   │    │  │ FK category│  │          └──────────────────┘              │   │
+│   │    │  │ known      │  │                                           │   │
+│   │    │  │ createdAt  │  │          ┌──────────────────┐              │   │
+│   │    │  └────────────┘  │          │                  │              │   │
+│   │    │                  │          │   statistics     │              │   │
+│   │    └──────────────────┘          │   (สถิติ)        │              │   │
+│   │                                   │                  │              │   │
+│   │                                   │  ┌────────────┐  │              │   │
+│   │                                   │  │ totalWords │  │              │   │
+│   │                                   │  │ knownWords │  │              │   │
+│   │                                   │  │ unknownWords│  │              │   │
+│   │                                   │  └────────────┘  │              │   │
+│   │                                   │                  │              │   │
+│   │                                   └──────────────────┘              │   │
+│   │                                                                     │   │
+│   └─────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│   *คำอธิบาย Relationship:*                                                  │
+│                                                                             │
+│   • words.category → categories.name (N:1)                                 │
+│     - คำศัพท์ 1 คำ อยู่ในหมวดหมู่ 1 หมวด                                    │
+│     - หมวดหมู่ 1 หมวด สามารถมีคำศัพท์ได้หลายคำ                               │
+│                                                                             │
+│   • statistics เป็นข้อมูลสรุปที่คำนวณจาก words                               │
+│     - totalWords = จำนวนคำศัพท์ทั้งหมด                                      │
+│     - knownWords = จำนวนคำศัพท์ที่ known = true                             │
+│     - unknownWords = จำนวนคำศัพท์ที่ known = false                          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+----
+
+*คำอธิบาย Entity:*
+
+[cols="1,2,3", options="header"]
+|===
+| Entity | คำอธิบาย | Fields
+| words | เก็บข้อมูลคำศัพท์ | id (PK), word, meaning, example, category (FK), known, createdAt
+| categories | เก็บหมวดหมู่คำศัพท์ | name (PK), description
+| statistics | เก็บข้อมูลสรุป | totalWords, knownWords, unknownWords
+|===
+
+*คำอธิบาย Relationship:*
+
+[cols="1,1,1,2", options="header"]
+|===
+| Entity 1 | Relationship | Entity 2 | คำอธิบาย
+| words | N:1 | categories | คำศัพท์หลายคำอยู่ในหมวดหมู่เดียว
+| words | 1:N | statistics | คำศัพท์หลายคำสร้างเป็นสถิติเดียว
+|===
+
+== Data Dictionary
+*words Array:*
+
+[cols="1,1,3", options="header"]
+|===
+| Field | Type | Description
+| id | Number | รหัสคำศัพท์ (Auto-increment)
+| word | String | คำศัพท์ภาษาอังกฤษ
+| meaning | String | ความหมายภาษาไทย
+| example | String | ตัวอย่างประโยค
+| category | String | หมวดหมู่ (Noun, Verb, Adj, Adv, Other)
+| known | Boolean | สถานะการท่องจำ (true = รู้แล้ว)
+| createdAt | String | วันที่สร้าง (ISO 8601)
+|===
+
+*categories Array:*
+
+[cols="1,1,2", options="header"]
+|===
+| Field | Type | Description
+| - | String | ชื่อหมวดหมู่
+|===
+
+*statistics Object:*
+
+[cols="1,1,2", options="header"]
+|===
+| Field | Type | Description
+| totalWords | Number | จำนวนคำศัพท์ทั้งหมด
+| knownWords | Number | จำนวนคำที่รู้แล้ว
+| unknownWords | Number | จำนวนคำที่ยังไม่รู้
+|===
